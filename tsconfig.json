@@ -1,27 +1,43 @@
 {
   "compilerOptions": {
+    // 编译目标的 JavaScript 版本
     "target": "ES2017",
+    // 告诉 TypeScript 当前项目可用哪些运行环境的类型
     "lib": ["dom", "dom.iterable", "esnext"],
+    // 允许项目中混用 .js 文件
     "allowJs": true,
+    // 跳过第三方声明文件检查，提升速度并减少依赖类型报错干扰
     "skipLibCheck": true,
+    // 开启严格类型检查
     "strict": true,
+    // 不输出编译结果，由 Next.js 负责构建
     "noEmit": true,
+    // 改善 CommonJS 与 ES Module 的互操作
     "esModuleInterop": true,
+    // 使用现代 ES Module 语法
     "module": "esnext",
+    // 按打包器（如 Next.js）规则解析模块
     "moduleResolution": "bundler",
+    // 允许直接导入 JSON 文件
     "resolveJsonModule": true,
+    // 要求每个文件都能被单独安全编译，适配 SWC/Babel
     "isolatedModules": true,
+    // 使用 React 新版 JSX 转换
     "jsx": "react-jsx",
+    // 开启增量检查缓存，加快后续类型检查
     "incremental": true,
+    // 启用 Next.js 的 TypeScript 插件
     "plugins": [
       {
         "name": "next"
       }
     ],
+    // 配置路径别名：@/xxx -> 项目根目录下的 xxx
     "paths": {
       "@/*": ["./*"]
     }
   },
+  // 这些文件会参与 TypeScript 类型检查
   "include": [
     "next-env.d.ts",
     "**/*.ts",
@@ -30,5 +46,6 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
+  // 这些目录/文件不参与类型检查
   "exclude": ["node_modules"]
 }
