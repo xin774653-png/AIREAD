@@ -1,0 +1,395 @@
+:root {
+  --color-primary: #6366f1;
+  --color-primary-hover: #4f46e5;
+  --color-primary-ring: rgba(99, 102, 241, 0.3);
+  --color-bg-base: #050511; /* 更深邃的背景 */
+  --color-bg-card: rgba(15, 23, 42, 0.5); /* 卡片更透 */
+  --color-bg-input: rgba(0, 0, 0, 0.2);
+  --color-border: rgba(255, 255, 255, 0.06);
+  --color-border-hover: rgba(255, 255, 255, 0.15);
+  --color-border-focus: #818cf8;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-danger-bg: rgba(225, 29, 72, 0.15);
+  --color-danger-border: rgba(225, 29, 72, 0.3);
+  --color-danger-text: #fb7185;
+  --duration-fast: 250ms;
+  --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.login-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  background-color: var(--color-bg-base);
+  background-image: radial-gradient(
+    circle at 50% 100%,
+    rgba(99, 102, 241, 0.05) 0%,
+    transparent 60%
+  );
+  overflow: hidden;
+  animation: fadeIn 0.8s var(--easing-standard);
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+/* 动态背景光球 - 减少干扰，提升神秘感 */
+.bg-blob {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: 0;
+  opacity: 0.15;
+  animation: move 20s infinite alternate var(--easing-standard);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.bg-blob--1 {
+  top: -20%;
+  left: -10%;
+  background: #4f46e5;
+  opacity: 0.2;
+}
+.bg-blob--2 {
+  bottom: -20%;
+  right: -10%;
+  background: #9333ea;
+  animation-delay: -5s;
+  opacity: 0.15;
+}
+.bg-blob--3 {
+  top: 30%;
+  left: 50%;
+  width: 400px;
+  height: 400px;
+  background: #06b6d4;
+  animation-delay: -10s;
+  opacity: 0.1;
+}
+
+@keyframes move {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(80px, 40px) scale(1.1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+/* Pro Max 质感卡片 */
+.login-card {
+  position: relative;
+  z-index: 10;
+  background: var(--color-bg-card);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: 48px 40px;
+  border-radius: 20px;
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.7),
+    0 0 0 1px var(--color-border) inset;
+  width: 100%;
+  max-width: 440px;
+  transition: box-shadow var(--duration-fast) var(--easing-standard);
+}
+
+.login-card:hover {
+  box-shadow:
+    0 30px 60px -12px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+
+.login-header {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.login-logo {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--color-primary) 0%, #a855f7 100%);
+  border-radius: 14px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 28px;
+  box-shadow:
+    0 8px 24px rgba(99, 102, 241, 0.5),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.login-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+}
+
+.login-subtitle {
+  margin: 8px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-left: 2px;
+  transition: color var(--duration-fast) var(--easing-standard);
+}
+
+/* 当输入框 focus 时，label 也变高亮 */
+.form-group:focus-within label {
+  color: var(--color-text-primary);
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  color: #64748b;
+  pointer-events: none;
+  transition: color var(--duration-fast) var(--easing-standard);
+  display: flex;
+}
+
+.form-group:focus-within .input-icon {
+  color: var(--color-primary);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 13px 16px 13px 44px;
+  background: var(--color-bg-input);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  font-size: 15px;
+  color: var(--color-text-primary);
+  transition: all var(--duration-fast) var(--easing-standard);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.form-group input::placeholder {
+  color: #475569;
+}
+
+.form-group input:hover {
+  border-color: var(--color-border-hover);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--color-border-focus);
+  background: rgba(15, 23, 42, 0.8);
+  box-shadow: 0 0 0 4px var(--color-primary-ring);
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--duration-fast);
+}
+
+.checkbox-label:hover {
+  color: var(--color-text-primary);
+}
+
+.checkbox-label input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.forgot-link {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--duration-fast);
+  cursor: pointer;
+}
+
+.forgot-link:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* 提交按钮流光反馈 */
+.login-submit {
+  width: 100%;
+  padding: 14px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, var(--color-primary) 0%, #4f46e5 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  margin-top: 12px;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--easing-standard) !important;
+  box-shadow: 0 8px 16px rgba(99, 102, 241, 0.25) !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.login-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(99, 102, 241, 0.4) !important;
+  filter: brightness(1.1);
+}
+
+.login-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.login-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 错误提示 - 平滑展开与抖动结合 */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-error {
+  background: var(--color-danger-bg);
+  border: 1px solid var(--color-danger-border);
+  color: var(--color-danger-text);
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideDown 0.3s var(--easing-standard);
+  backdrop-filter: blur(4px);
+}
+
+.login-footer {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.login-footer strong {
+  color: var(--color-text-primary);
+  font-family: monospace;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Spinner 动画 */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  display: inline-block;
+}
+
+/* 响应式支持 */
+@media (max-width: 480px) {
+  .login-container {
+    padding: 16px;
+  }
+  .login-card {
+    padding: 32px 24px;
+    border-radius: 16px;
+  }
+  .login-submit {
+    /* 移动端去处 Hover 效果带来的跳变风险 */
+    transform: none !important;
+  }
+}
+
+/* 减少动画偏好支持 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

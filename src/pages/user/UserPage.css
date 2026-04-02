@@ -1,0 +1,132 @@
+.user-page {
+  padding: var(--spacing-lg) 0;
+}
+
+.user-page__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: var(--spacing-xl);
+}
+
+.user-page__title {
+  margin: 0;
+  font-size: 24px;
+  color: var(--text-main);
+}
+
+.user-page__subtitle {
+  margin: var(--spacing-xs) 0 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* User Grid */
+.user-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.user-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--spacing-lg);
+  transition: all var(--duration) var(--ease);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.user-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary);
+}
+
+.user-card__name {
+  margin: 0;
+  font-size: 18px;
+  color: var(--text-main);
+}
+
+.user-card__email {
+  margin: var(--spacing-xs) 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.user-card__footer {
+  margin-top: var(--spacing-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Badges & Status */
+.badge {
+  padding: 2px 8px;
+  font-size: 12px;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+
+.badge--admin {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+
+.badge--user {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.status-dot--active {
+  background-color: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+}
+
+.status-dot--inactive {
+  background-color: #9ca3af;
+}
+
+/* Loading & Error States */
+.user-page--loading,
+.user-page--error,
+.user-page--empty {
+  padding: var(--spacing-xl);
+  text-align: center;
+}
+
+.skeleton-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.skeleton-item {
+  height: 160px;
+  background: #f3f4f6;
+  border-radius: var(--radius);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
